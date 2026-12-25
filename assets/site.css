@@ -267,5 +267,8 @@ details.cp .btn{padding:14px 20px}
 .pm>p{color:var(--muted);font-size:14px;margin:0}
 .pm .btns{margin-top:20px}
 .pm .mail{margin-top:16px}
-.btns.solo{margin-top:16px}
 .blk.creators{margin-top:40px}
+.cup{background:var(--card);border-color:var(--bege);margin-top:28px}
+.cup h2{font-size:26px;margin:16px 0 6px}
+.cup>p{color:var(--muted);font-size:14px;margin:0}
+.cup .btns{margin-top:18px}
