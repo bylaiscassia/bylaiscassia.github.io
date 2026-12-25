@@ -253,3 +253,7 @@ details.cp .btn{padding:14px 20px}
 .yt small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
 .yt .go{margin-left:auto;width:18px;height:18px;color:var(--carmim);flex:none}
 .creators .sdb{margin:18px 0 12px}
+
+/* e-mail para agências, abaixo dos botões */
+.mail{margin:16px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.mail a{color:var(--carmim);text-decoration:underline;text-underline-offset:3px}
