@@ -257,3 +257,15 @@ details.cp .btn{padding:14px 20px}
 /* e-mail para agências, abaixo dos botões */
 .mail{margin:16px 0 0;font-size:13px;color:var(--muted);text-align:center}
 .mail a{color:var(--carmim);text-decoration:underline;text-underline-offset:3px}
+
+/* duas seções bem visíveis: para marcas (primeiro) e para creators */
+.blk{margin-top:34px;padding:24px 20px 22px;border-radius:22px;border:1px solid var(--line);text-align:left}
+.blk .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:var(--carmim);color:#F7F2EA;font:600 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;box-shadow:0 10px 22px -14px rgba(92,31,46,.8)}
+.blk .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#F3D9DF}
+.pm{background:var(--card);border-color:var(--bege)}
+.pm h2{font-size:28px;margin:16px 0 6px}
+.pm>p{color:var(--muted);font-size:14px;margin:0}
+.pm .btns{margin-top:20px}
+.pm .mail{margin-top:16px}
+.btns.solo{margin-top:16px}
+.blk.creators{margin-top:40px}
