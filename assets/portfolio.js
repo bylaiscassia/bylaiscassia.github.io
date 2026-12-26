@@ -32,7 +32,7 @@
   function pauseAll(except) {
     document.querySelectorAll('.vbox video').forEach(function (o) { if (o !== except) o.pause(); });
   }
-  document.querySelectorAll('.vbox').forEach(function (b) {
+  document.querySelectorAll('button.vbox').forEach(function (b) {
     b.addEventListener('click', function () {
       if (b.querySelector('video')) return;
       var id = b.dataset.v;
@@ -75,8 +75,25 @@
       });
     });
   }
-  wire('.ch', 'n', function (v) { nSel = v; });
-  wire('.oc', 'o', function (v) { oSel = v; });
+  wire('.ch', 'n', function (v) { nSel = v; var s = document.querySelector('.nsel select'); if (s) s.value = v; });
+  var fun = document.querySelector('.funil');
+  document.querySelectorAll('.oc').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.dataset.o;
+      if (v === oSel && v !== 'todos') v = 'todos';
+      oSel = v;
+      document.querySelectorAll('.oc').forEach(function (x) { x.classList.toggle('on', x.dataset.o === v); });
+      if (fun) fun.classList.toggle('sel', v !== 'todos');
+      apply();
+    });
+  });
+  var ns = document.querySelector('.nsel select');
+  if (ns) ns.addEventListener('change', function () {
+    nSel = ns.value;
+    document.querySelectorAll('.ch').forEach(function (x) { x.classList.toggle('on', x.dataset.n === nSel); });
+    apply();
+    var r = document.querySelector('.rows'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 })();
 
 /* filtro dos feedbacks */
@@ -88,4 +105,13 @@
     document.querySelectorAll('.fb-c').forEach(function(c){c.hidden=!!p&&c.dataset.p!==p});
     var tr=document.querySelector('.fb-tr'); if(tr) tr.scrollTo({left:0});
   })});
+})();
+
+/* janela de avaliações do Google */
+(function(){
+  var rs=document.querySelectorAll('.g-r'); if(!rs.length) return;
+  var ds=document.querySelectorAll('.gw-d i'), i=0;
+  function go(n){i=(n+rs.length)%rs.length; rs.forEach(function(r,k){r.hidden=k!==i}); ds.forEach(function(d,k){d.classList.toggle('on',k===i)});}
+  document.querySelector('.gw-p').addEventListener('click',function(){go(i-1)});
+  document.querySelector('.gw-x').addEventListener('click',function(){go(i+1)});
 })();
