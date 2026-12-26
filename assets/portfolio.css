@@ -305,3 +305,4 @@ footer a{text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-
 .fb-c figcaption small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-top:4px}
 .fb-c[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.fb-c{transform:none!important}}
+.vbox .hl{position:absolute;left:10px;top:10px;z-index:2;background:var(--carmim);color:var(--paper);font:600 11.5px/1 var(--sans);letter-spacing:.04em;padding:7px 10px;border-radius:999px}
