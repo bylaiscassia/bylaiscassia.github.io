@@ -283,3 +283,25 @@ footer a{text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-
   .bp{padding:14px}
   .bp b{font-size:19px}.bp span{font-size:13px}
 }
+/* feedbacks */
+.fb-ts{display:flex;flex-wrap:wrap;gap:14px 40px;margin:8px 0 22px}
+.fb-t{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline}
+.fb-t b{grid-row:span 2;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,5vw,60px);line-height:1;color:var(--carmim)}
+.fb-t span{font-weight:600;font-size:15px}
+.fb-t small{font-size:13px;opacity:.75}
+.fb-fs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fb-f{font:600 13px Manrope,sans-serif;letter-spacing:.02em;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(92,31,46,.3);background:transparent;color:var(--carmim);cursor:pointer}
+.fb-f[aria-pressed=true]{background:var(--carmim);color:var(--paper);border-color:var(--carmim)}
+.fb-tr{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 28px;scrollbar-width:thin}
+.fb-c{flex:0 0 min(78vw,320px);scroll-snap-align:start;margin:0;position:relative;background:#fffaf3;border-radius:4px;padding:30px 24px 22px;box-shadow:0 10px 26px -14px rgba(60,20,30,.35);display:flex;flex-direction:column;gap:14px;transform:rotate(-1.2deg)}
+.fb-c:nth-child(even){transform:rotate(1.1deg);background:#f7ede3}
+.fb-c:nth-child(3n){transform:rotate(-.4deg)}
+.fb-c .tape{position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(216,195,165,.75);transform:rotate(-3deg)}
+.fb-s{margin:0;color:var(--carmim);letter-spacing:3px;font-size:15px}.fb-s i{font-style:normal;opacity:.25}
+.fb-c blockquote{margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;line-height:1.3;color:#2b1a1f;flex:1}
+.fb-c figcaption{display:flex;flex-direction:column;gap:2px;border-top:1px solid rgba(92,31,46,.18);padding-top:12px}
+.fb-c figcaption b{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--carmim);line-height:1.1}
+.fb-c figcaption span{font-size:13px}
+.fb-c figcaption small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-top:4px}
+.fb-c[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.fb-c{transform:none!important}}

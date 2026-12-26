@@ -78,3 +78,14 @@
   wire('.ch', 'n', function (v) { nSel = v; });
   wire('.oc', 'o', function (v) { oSel = v; });
 })();
+
+/* filtro dos feedbacks */
+(function(){
+  var bs=document.querySelectorAll('.fb-f');
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    var p=b.dataset.p;
+    bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    document.querySelectorAll('.fb-c').forEach(function(c){c.hidden=!!p&&c.dataset.p!==p});
+    var tr=document.querySelector('.fb-tr'); if(tr) tr.scrollTo({left:0});
+  })});
+})();
