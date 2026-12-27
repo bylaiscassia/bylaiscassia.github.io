@@ -413,7 +413,7 @@ main{z-index:0}
 .pp-tr{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin:0 calc(var(--pad)*-1);padding:4px var(--pad) 18px;scrollbar-width:none;align-items:flex-start}
 .pp-tr::-webkit-scrollbar{display:none}
 .pp-tr img{flex:0 0 auto;width:min(82vw,400px);height:auto;border-radius:16px;box-shadow:0 16px 30px -20px rgba(62,20,32,.55);scroll-snap-align:start;background:#fff}
-.pp-vestacy .pp-tr img{width:min(82vw,340px)}
+.pp-conty .pp-tr img{width:min(70vw,280px)}
 /* marcas em stickers redondos */
 .lgs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:860px;margin:0 auto}
 .lg{margin:0;width:clamp(96px,26vw,132px);aspect-ratio:1;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0 17%;box-shadow:0 12px 26px -18px rgba(92,31,46,.5)}
@@ -427,7 +427,7 @@ footer .promise{line-height:1.3}
 .lgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:440px}
 .lg{width:100%;max-width:128px;margin:0 auto}
 @media(min-width:900px){.lgs{grid-template-columns:repeat(9,minmax(0,1fr));max-width:1180px;gap:14px}}
-.pp-vestacy .pp-tr img{width:min(70vw,280px)}
+.pp-conty .pp-tr img{width:min(70vw,280px)}
 .fn-desc.on{background:#8A6A3B}.fn-cons.on{background:#5E6B4E}.fn-prova.on{background:#6B5470}.fn-conv.on{background:var(--carmim)}
 .fn-all,.fn-all.on{background:none;border:0;color:var(--carmim)}
 .fn-all.on{opacity:.4}
