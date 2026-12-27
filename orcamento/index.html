@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laís Cassia · Monte seu orçamento UGC</title>
+<meta name="description" content="Monte o orçamento dos seus vídeos UGC com Laís Cassia e veja o valor na hora.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5EFE6">
+<link rel="icon" href="/img/icon.jpg">
+<link rel="stylesheet" href="/assets/portfolio.css?v=20261227a">
+<style>
+.oc-wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--pad) 120px}
+.oc-head h1{font-size:clamp(46px,7vw,86px);line-height:1}
+.oc-head h1 em{font-style:italic;color:var(--carmim)}
+.oc-head p{max-width:56ch;color:var(--muted);font-size:17px;margin:16px 0 0}
+.oc-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(22px,4vw,48px);margin-top:clamp(28px,4vw,48px);align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);margin-bottom:18px}
+.box h2{font-size:28px;margin:0 0 4px}
+.box .sub{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--paper2);padding:6px;border-radius:999px}
+.seg button{border:0;border-radius:999px;padding:13px 10px;font:600 13.5px/1.2 var(--sans);background:none;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--carmim);color:#F5EFE6}
+.seg-n{margin:10px 2px 0;font-size:13px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:14px;margin:18px 0 6px}
+.qty button{width:48px;height:48px;border-radius:50%;border:1px solid var(--carmim);background:none;color:var(--carmim);font:500 24px/1 var(--sans);cursor:pointer}
+.qty output{font:500 54px/1 var(--serif);color:var(--carmim);min-width:64px;text-align:center}
+.qty span{font-size:15px;color:var(--muted)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips2 button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 14px;font:500 13px var(--sans);cursor:pointer;color:var(--ink)}
+.chips2 button.on{border-color:var(--carmim);color:var(--carmim);background:rgba(92,31,46,.06)}
+.nudge{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(110deg,rgba(201,164,92,.16),rgba(201,164,92,.05));border:1px solid rgba(201,164,92,.55);font-size:14.5px;line-height:1.45}
+.nudge b{color:var(--carmim)}
+.nudge .ic{flex:none;font-size:18px;color:#B08A3E;line-height:1.2}
+.nudge button{display:inline-block;margin-top:8px;border:0;background:var(--carmim);color:#F5EFE6;border-radius:999px;padding:9px 14px;font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.ad{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ad:first-of-type{border-top:0}
+.ad b{font:600 15px/1.3 var(--sans)}
+.ad small{grid-column:1;font-size:13px;color:var(--muted);line-height:1.4}
+.ad .mini{grid-row:1/span 2;grid-column:2;display:flex;align-items:center;gap:8px}
+.mini button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--carmim);font:500 18px/1 var(--sans);cursor:pointer}
+.mini output{min-width:22px;text-align:center;font:600 16px var(--sans)}
+.ad.inc small{color:#8A6A3B}
+.fields{display:grid;gap:12px}
+.fields label{display:grid;gap:6px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--carmim)}
+.fields input,.fields select,.fields textarea{font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 14px;text-transform:none;letter-spacing:0}
+.fields textarea{min-height:70px;resize:vertical}
+.sum{position:sticky;top:92px;background:var(--carmim);color:#F1E6DC;border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:0 30px 60px -30px rgba(62,20,32,.8)}
+.sum h2{color:#F5EFE6;font-size:30px;margin:0 0 14px}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(241,230,220,.18);font-size:14.5px;line-height:1.35}
+.sum li span:last-child{white-space:nowrap;text-align:right}
+.sum li.bn span:first-child::before{content:"bônus ";font:400 20px/1 var(--script);color:#E9D39E;margin-right:2px}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:16px;border-top:1px solid rgba(241,230,220,.35)}
+.sum .tot span{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--bege)}
+.sum .tot b{font:500 46px/1 var(--serif);color:#F5EFE6}
+.sum .pvid{margin:6px 0 0;text-align:right;font-size:13.5px;color:#E9D39E}
+.sum .eco{margin:4px 0 0;text-align:right;font-size:13px;color:#E6D6C8}
+.sum .inc{margin:18px 0 0;font-size:13px;line-height:1.5;color:#E6D6C8}
+.sum .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;border:0;border-radius:999px;padding:17px 20px;background:#F5EFE6;color:var(--carmim);font:600 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.sum .cta svg{width:18px;height:18px}
+.sum .snote{margin:14px 0 0;font:500 italic 17px/1.35 var(--serif);color:#F1E6DC}
+.sum .ok{margin:10px 0 0;text-align:center;font-size:13px;color:#E9D39E;min-height:18px}
+body:not(.me) .only-me{display:none!important}
+body.me .only-brand{display:none!important}
+.me-bar{display:none;margin:18px 0 0;padding:10px 16px;border-radius:999px;background:rgba(201,164,92,.18);border:1px solid rgba(201,164,92,.6);font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#8A6A3B;width:max-content;max-width:100%}
+body.me .me-bar{display:block}
+.bar{display:none}
+@media(max-width:900px){
+  .oc-grid{grid-template-columns:minmax(0,1fr)}
+  .sum{position:static}
+  .bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 20px;border-radius:999px;background:var(--carmim);color:#F5EFE6;box-shadow:0 16px 30px -12px rgba(62,20,32,.7)}
+  .bar b{font:500 26px/1 var(--serif)}
+  .bar small{display:block;font-size:11.5px;color:#E6D6C8}
+  .bar a{border-radius:999px;padding:12px 16px;background:#F5EFE6;color:var(--carmim);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="nav sc-on"><div class="nav-in">
+  <a class="nb" href="/portfolio/">Laís <em>Cassia</em></a>
+  <nav aria-label="Links"><a href="/portfolio/">Portfólio</a><a href="/portfolio/#videos">Vídeos</a><a href="/portfolio/#feedbacks">Feedbacks</a></nav>
+  <a class="nwa" href="/portfolio/">Ver portfólio</a>
+</div></header>
+<main class="oc-wrap">
+  <div class="oc-head">
+    <h1>Monte seu <em>orçamento</em></h1>
+    <p class="only-brand">Escolha quantos vídeos a sua campanha precisa e o que mais quer incluir. O valor aparece na hora, e você me manda o resumo pelo WhatsApp.</p>
+    <p class="only-me">Monte o orçamento que a marca pediu e copie a mensagem pronta para enviar.</p>
+    <p class="me-bar">Modo Laís · orçamento para enviar à marca</p>
+  </div>
+
+  <div class="oc-grid">
+    <div>
+      <section class="box">
+        <h2>Formato</h2>
+        <p class="sub">Todos os vídeos incluem roteiro para aprovação, gravação, edição e uso em anúncios por 3 meses.</p>
+        <div class="seg" role="group" aria-label="Formato do contrato">
+          <button type="button" data-m="unico" class="on">Contrato único</button>
+          <button type="button" data-m="rec">Recorrência mensal</button>
+        </div>
+        <p class="seg-n" id="segN">Para uma campanha ou um lançamento.</p>
+      </section>
+
+      <section class="box">
+        <h2 id="qT">Quantos vídeos?</h2>
+        <p class="sub" id="qS">O valor por vídeo cai conforme a quantidade.</p>
+        <div class="qty"><button type="button" id="qm" aria-label="Menos um vídeo">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="Mais um vídeo">+</button><span id="qu">vídeo</span></div>
+        <div class="chips2" id="quick"></div>
+        <div id="nudges"></div>
+      </section>
+
+      <section class="box">
+        <h2>Adicionais</h2>
+        <p class="sub">Opcionais. Escolha só se fizer sentido para a campanha.</p>
+        <div class="ad" id="adG"><b>Ganchos extras</b><small>Outra abertura para o mesmo vídeo, para testar qual segura mais no anúncio. R$ 60 cada.</small><div class="mini"><button type="button" data-k="g" data-d="-1" aria-label="Menos">−</button><output id="ov-g">0</output><button type="button" data-k="g" data-d="1" aria-label="Mais">+</button></div></div>
+        <div class="ad" id="adU"><b>Mais tempo de anúncio</b><small id="uS">Cada 3 meses a mais por R$ 100. Hoje o uso é de 3 meses.</small><div class="mini"><button type="button" data-k="u" data-d="-1" aria-label="Menos">−</button><output id="ov-u">0</output><button type="button" data-k="u" data-d="1" aria-label="Mais">+</button></div></div>
+        <div class="ad" id="adC"><b>Collab no meu perfil</b><small>O vídeo também é publicado no meu Instagram em collab com a marca. R$ 100 por vídeo.</small><div class="mini"><button type="button" data-k="c" data-d="-1" aria-label="Menos">−</button><output id="ov-c">0</output><button type="button" data-k="c" data-d="1" aria-label="Mais">+</button></div></div>
+        <div class="ad" id="adT"><b>Repost no TikTok</b><small id="tS">O vídeo publicado também no meu TikTok. R$ 100 por vídeo.</small><div class="mini" id="tMini"><button type="button" data-k="t" data-d="-1" aria-label="Menos">−</button><output id="ov-t">0</output><button type="button" data-k="t" data-d="1" aria-label="Mais">+</button></div></div>
+        <div class="ad" id="adF"><b>Fotos</b><small>Pacote com 3 fotos do produto em uso. R$ 100 cada pacote.</small><div class="mini"><button type="button" data-k="f" data-d="-1" aria-label="Menos">−</button><output id="ov-f">0</output><button type="button" data-k="f" data-d="1" aria-label="Mais">+</button></div></div>
+      </section>
+
+      <section class="box">
+        <h2 class="only-brand">Sobre a campanha</h2>
+        <h2 class="only-me">Dados da marca</h2>
+        <p class="sub only-brand">Assim eu já chego na conversa sabendo o que você precisa.</p>
+        <div class="fields">
+          <label class="only-me">Nome do contato<input id="fC" autocomplete="off" placeholder="Ex. Ana"></label>
+          <label>Marca<input id="fM" autocomplete="organization" placeholder="Nome da marca"></label>
+          <label>Produto<input id="fP" autocomplete="off" placeholder="O que vamos divulgar"></label>
+          <label>Onde o vídeo vai ser usado<select id="fO"><option value="Uso em anúncio pago">Anúncio pago</option><option value="Uso no perfil da marca">Perfil da marca</option><option value="Uso em anúncio e no perfil da marca">Anúncio e perfil da marca</option></select></label>
+          <label class="only-brand">Prazo ou observação<textarea id="fN" placeholder="Opcional"></textarea></label>
+          <label class="only-me">Validade do orçamento (dias)<input id="fV" type="number" min="1" value="7"></label>
+          <label class="only-me">Condição especial no total (R$)<input id="fA" type="number" step="10" value="0" placeholder="Ex. -50"></label>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sum" aria-live="polite">
+      <h2>Seu orçamento</h2>
+      <ul id="lines"></ul>
+      <div class="tot"><span id="totL">Total</span><b id="tot">R$ 320</b></div>
+      <p class="pvid" id="pvid"></p>
+      <p class="eco" id="eco"></p>
+      <p class="inc" id="inc"></p>
+      <a class="cta only-brand" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="cta only-me" id="cp" type="button">Copiar mensagem para a marca</button>
+      <p class="ok" id="ok"></p>
+      <p class="snote only-brand">Precisa de outro formato, prazo ou mais tempo de uso? Me conta no WhatsApp que eu monto a proposta com você.</p>
+    </aside>
+  </div>
+</main>
+<div class="bar only-brand" id="bar"><div><small id="barS">1 vídeo</small><b id="barT">R$ 320</b></div><a id="barW" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+(function(){
+  var WA='5521920015458';
+  var UNI=[0,320,300,290,280,270,265,260,250,240,230,225,220,215,210,200];
+  function pvU(n){return n>=15?200:UNI[n]}
+  function pvR(n){return n>=20?170:n>=15?180:n>=10?200:240}
+  var MIL=[3,5,8,10,12,15];
+  var REC=[4,10,15,20];
+  var p=new URLSearchParams(location.search);
+  var me=p.has('eu')||p.get('modo')==='lais';
+  if(me) document.body.classList.add('me');
+  var S={m:p.get('m')==='rec'?'rec':'unico', n:Math.max(1,Math.min(40,parseInt(p.get('v'),10)||1)), g:0,u:0,c:0,t:0,f:0};
+  if(S.m==='rec'&&S.n<4) S.n=4;
+  var $=function(i){return document.getElementById(i)};
+  function brl(v){return 'R$ '+v.toLocaleString('pt-BR')}
+  function vid(n){return n+(n===1?' vídeo':' vídeos')}
+  function bonus(n){ if(S.m!=='unico') return {g:0,t:false}; if(n>=5) return {g:2,t:true}; if(n>=3) return {g:1,t:false}; return {g:0,t:false}; }
+  function entrega(n){ if(S.m==='rec') return 'Entregas ao longo do mês, em datas combinadas'; if(n===1) return 'Entrega em até 7 dias após a aprovação do roteiro'; if(n<=5) return 'Entrega em até 10 dias após a aprovação do roteiro'; return 'Entrega em etapas, com cronograma combinado'; }
+  function calc(){
+    var n=S.n, b=bonus(n), pv=S.m==='unico'?pvU(n):pvR(n), base=n*pv, L=[];
+    L.push([S.m==='unico'?vid(n)+' UGC':vid(n)+' UGC por mês', brl(base), ''] );
+    if(b.g) L.push([b.g+(b.g===1?' gancho extra para teste':' ganchos extras para teste'),'incluso','bn']);
+    if(b.t) L.push(['Repost no TikTok','incluso','bn']);
+    var ad=0;
+    if(S.g){L.push([S.g+(S.g===1?' gancho extra':' ganchos extras'),brl(S.g*60),'']);ad+=S.g*60}
+    if(S.u){L.push([(S.u*3)+' meses a mais de anúncio',brl(S.u*100),'']);ad+=S.u*100}
+    if(S.c){L.push(['Collab no meu perfil em '+vid(S.c),brl(S.c*100),'']);ad+=S.c*100}
+    if(S.t&&!b.t){L.push(['Repost no TikTok de '+vid(S.t),brl(S.t*100),'']);ad+=S.t*100}
+    if(S.f){L.push([(S.f*3)+' fotos',brl(S.f*100),'']);ad+=S.f*100}
+    var adj=me?(parseInt($('fA').value,10)||0):0;
+    if(adj) L.push(['Condição especial',(adj<0?'− ':'+ ')+brl(Math.abs(adj)),'']);
+    var tot=base+ad+adj;
+    return {n:n,b:b,pv:pv,base:base,L:L,tot:tot,eco:(S.m==='unico'?n*320-base:n*320-base)};
+  }
+  function nudges(r){
+    var h='', n=S.n;
+    if(S.m==='unico'){
+      var m=MIL.filter(function(x){return x>n})[0];
+      if(m){
+        var k=m-n, b2=bonus(m), b1=bonus(n), extra=[];
+        if(b2.g>b1.g) extra.push(b2.g+(b2.g===1?' gancho extra':' ganchos extras'));
+        if(b2.t&&!b1.t) extra.push('o repost no TikTok');
+        h+='<div class="nudge"><span class="ic">✦</span><div>Com mais '+vid(k)+', você fecha <b>'+m+' vídeos por '+brl(m*pvU(m))+'</b> e cada um sai por <b>'+brl(pvU(m))+'</b>'+(extra.length?', com '+extra.join(' e ')+' de bônus':'')+'.<br><button type="button" data-go="'+m+'">Quero '+m+' vídeos</button></div></div>';
+      }
+      if(n>=4) h+='<div class="nudge"><span class="ic">✦</span><div>Se a marca precisa de vídeos todo mês, na <b>recorrência de 3 meses</b> cada vídeo sai a partir de <b>R$ 240</b>, e com 10 por mês, <b>R$ 200</b>.<br><button type="button" data-rec="1">Ver recorrência</button></div></div>';
+    } else {
+      var m2=REC.filter(function(x){return pvR(x)<pvR(n)&&x>n})[0];
+      if(m2) h+='<div class="nudge"><span class="ic">✦</span><div>Com '+m2+' vídeos por mês, cada um sai por <b>'+brl(pvR(m2))+'</b> em vez de '+brl(pvR(n))+'.<br><button type="button" data-go="'+m2+'">Quero '+m2+' por mês</button></div></div>';
+    }
+    $('nudges').innerHTML=h;
+    $('nudges').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){S.n=+b.dataset.go;draw()}});
+    $('nudges').querySelectorAll('[data-rec]').forEach(function(b){b.onclick=function(){setM('rec')}});
+  }
+  function msgBrand(r){
+    var M=$('fM').value.trim(), P=$('fP').value.trim(), O=$('fO').value, N=$('fN').value.trim();
+    var t=['Oi Laís, montei um orçamento no seu site.',''];
+    if(M) t.push('Marca '+M); if(P) t.push('Produto '+P); t.push(O); t.push('');
+    r.L.forEach(function(l){t.push(l[2]==='bn'?'Bônus de '+l[0].charAt(0).toLowerCase()+l[0].slice(1):l[0]+' por '+l[1])});
+    t.push(''); t.push((S.m==='rec'?'Total por mês ':'Total ')+brl(r.tot)+(S.m==='rec'?', por 3 meses':''));
+    if(N){t.push('');t.push(N)}
+    t.push(''); t.push('Podemos conversar?');
+    return t.join('\n');
+  }
+  function msgMe(r){
+    var C=$('fC').value.trim(), M=$('fM').value.trim(), P=$('fP').value.trim(), O=$('fO').value, V=parseInt($('fV').value,10)||7;
+    var t=['Oi'+(C?', '+C:'')+'! Tudo bem?','',
+      'Segue o orçamento'+(P?' da campanha de '+P:' que preparei')+(M?' para a '+M:'')+'.',''];
+    r.L.forEach(function(l){
+      if(l[2]==='bn') t.push('Bônus de '+l[0].charAt(0).toLowerCase()+l[0].slice(1));
+      else if(l[0]==='Condição especial') t.push('Condição especial para fechamento '+l[1]);
+      else t.push(l[0]+' por '+l[1]);
+    });
+    t.push('');
+    t.push('Todos os vídeos com roteiro para aprovação, gravação e edição.');
+    t.push(O+', com liberação para anúncios por '+(3+S.u*3)+' meses.');
+    t.push(entrega(r.n)+'.');
+    t.push('Uma rodada de ajustes simples por vídeo.');
+    t.push('');
+    t.push((S.m==='rec'?'Investimento mensal ':'Investimento total ')+brl(r.tot)+(S.m==='rec'?', com contrato mínimo de 3 meses':'')+'.');
+    t.push('Pagamento de 60% na assinatura do contrato e 40% antes da entrega final.');
+    t.push('Orçamento válido por '+V+' dias.');
+    t.push('');
+    t.push('Se precisar de outro formato, me fala que eu adapto.');
+    return t.join('\n');
+  }
+  function draw(){
+    if(S.m==='rec'&&S.n<4) S.n=4;
+    var r=calc(), b=r.b;
+    $('qv').textContent=S.n; $('qu').textContent=S.m==='rec'?(S.n===1?'vídeo por mês':'vídeos por mês'):(S.n===1?'vídeo':'vídeos');
+    $('qT').textContent=S.m==='rec'?'Quantos vídeos por mês?':'Quantos vídeos?';
+    $('qS').textContent=S.m==='rec'?'Mínimo de 4 vídeos por mês, com contrato de 3 meses.':'O valor por vídeo cai conforme a quantidade.';
+    $('segN').textContent=S.m==='rec'?'Para marcas que precisam de vídeos novos todo mês. Contrato mínimo de 3 meses.':'Para uma campanha ou um lançamento.';
+    document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x.dataset.m===S.m)});
+    var q=S.m==='rec'?REC:[1,3,5,8,10,15];
+    $('quick').innerHTML=q.map(function(x){return '<button type="button" data-q="'+x+'" class="'+(x===S.n?'on':'')+'">'+x+(S.m==='rec'?' por mês':(x===1?' vídeo':' vídeos'))+'</button>'}).join('');
+    $('quick').querySelectorAll('button').forEach(function(x){x.onclick=function(){S.n=+x.dataset.q;draw()}});
+    if(S.c>S.n) S.c=S.n; if(S.t>S.n) S.t=S.n;
+    ['g','u','c','t','f'].forEach(function(k){$('ov-'+k).textContent=S[k]});
+    $('uS').textContent='Cada 3 meses a mais por R$ 100. Hoje o uso é de '+(3+S.u*3)+' meses.';
+    $('adT').classList.toggle('inc',b.t); $('tMini').style.visibility=b.t?'hidden':'visible';
+    $('tS').textContent=b.t?'Incluso de bônus a partir de 5 vídeos.':'O vídeo publicado também no meu TikTok. R$ 100 por vídeo.';
+    $('lines').innerHTML=r.L.map(function(l){return '<li class="'+l[2]+'"><span>'+l[0]+'</span><span>'+l[1]+'</span></li>'}).join('');
+    $('totL').textContent=S.m==='rec'?'Total por mês':'Total';
+    $('tot').textContent=brl(r.tot);
+    $('pvid').textContent=brl(r.pv)+' por vídeo';
+    $('eco').textContent=r.eco>0?'Economia de '+brl(r.eco)+(S.m==='rec'?' por mês':'')+' em relação a vídeos avulsos':'';
+    $('inc').textContent='Inclui roteiro para aprovação, gravação, edição, uso em anúncios por '+(3+S.u*3)+' meses e uma rodada de ajustes simples por vídeo. '+entrega(r.n)+'.';
+    nudges(r);
+    var w='https://wa.me/'+WA+'?text='+encodeURIComponent(msgBrand(r));
+    $('wa').href=w; $('barW').href=w; $('barT').textContent=brl(r.tot); $('barS').textContent=vid(S.n)+(S.m==='rec'?' por mês':'');
+    $('ok').textContent='';
+  }
+  function setM(m){S.m=m; if(m==='rec'&&S.n<4) S.n=4; if(m==='rec'){S.n=REC.filter(function(x){return x>=S.n})[0]||S.n} draw()}
+  document.querySelectorAll('.seg button').forEach(function(x){x.onclick=function(){setM(x.dataset.m)}});
+  $('qm').onclick=function(){S.n=Math.max(S.m==='rec'?4:1,S.n-1);draw()};
+  $('qp').onclick=function(){S.n=Math.min(40,S.n+1);draw()};
+  document.querySelectorAll('.mini button').forEach(function(x){x.onclick=function(){var k=x.dataset.k;S[k]=Math.max(0,Math.min(k==='u'?3:(k==='c'||k==='t'?S.n:20),S[k]+(+x.dataset.d)));draw()}});
+  ['fM','fP','fO','fN','fC','fV','fA'].forEach(function(i){$(i).addEventListener('input',draw)});
+  $('cp').onclick=function(){
+    var t=msgMe(calc()); window.__last=t;
+    function done(){$('ok').textContent='Mensagem copiada. É só colar no WhatsApp ou no e-mail da marca.'}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})} else {fallback(t);done()}
+  };
+  function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+  draw();
+})();
+</script>
+</body>
+</html>
