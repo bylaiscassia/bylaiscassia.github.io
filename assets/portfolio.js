@@ -115,3 +115,15 @@
   document.querySelector('.gw-p').addEventListener('click',function(){go(i-1)});
   document.querySelector('.gw-x').addEventListener('click',function(){go(i+1)});
 })();
+/* setas dos prints */
+(function(){
+  document.querySelectorAll('.pp-w').forEach(function(w){
+    var tr=w.querySelector('.pp-tr'), pv=w.querySelector('.pp-pv'), nx=w.querySelector('.pp-nx');
+    function step(){var im=tr.querySelector('img');return im?im.getBoundingClientRect().width+16:tr.clientWidth*.8}
+    function upd(){var max=tr.scrollWidth-tr.clientWidth-4; pv.hidden=tr.scrollLeft<=4; nx.hidden=tr.scrollLeft>=max;}
+    pv.addEventListener('click',function(){tr.scrollBy({left:-step(),behavior:'smooth'})});
+    nx.addEventListener('click',function(){tr.scrollBy({left:step(),behavior:'smooth'})});
+    tr.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd);
+    tr.querySelectorAll('img').forEach(function(i){i.addEventListener('load',upd)}); setTimeout(upd,300); upd();
+  });
+})();
