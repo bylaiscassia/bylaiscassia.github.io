@@ -127,3 +127,16 @@
     tr.querySelectorAll('img').forEach(function(i){i.addEventListener('load',upd)}); setTimeout(upd,300); upd();
   });
 })();
+/* menu do celular */
+(function(){
+  var b=document.querySelector('.hb'), m=document.getElementById('mnav'); if(!b||!m) return;
+  function set(o){
+    b.setAttribute('aria-expanded',String(o)); b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');
+    document.body.classList.toggle('mn-on',o);
+    if(o){m.hidden=false; requestAnimationFrame(function(){m.classList.add('open')});}
+    else{m.classList.remove('open'); setTimeout(function(){if(b.getAttribute('aria-expanded')==='false') m.hidden=true},250);}
+  }
+  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape') set(false)});
+})();
