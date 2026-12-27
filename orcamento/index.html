@@ -87,6 +87,13 @@ body.me .me-bar{display:block}
 .top-d{margin:14px 0 0;font-size:15px;color:var(--ink)}
 .top-d a{color:var(--carmim);font-weight:600;text-underline-offset:3px}
 @media(max-width:900px){.side{position:static}}
+.d-b{border:0!important;color:#3E1420!important;background:linear-gradient(110deg,#C9A45C 0%,#E9D39E 30%,#FFF6DC 45%,#E9D39E 60%,#C9A45C 100%)!important;background-size:260% 100%!important;animation:ouro 3.6s ease-in-out infinite;box-shadow:0 8px 20px -8px rgba(201,164,92,.85)}
+.d-b:hover{filter:brightness(1.04);transform:translateY(-1px)}
+@keyframes ouro{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.d-b{animation:none}}
+.top-d p{margin:0 0 10px}
+.top-d .d-bs{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.top-d .d-b{padding:12px 18px}
 </style>
 </head>
 <body>
@@ -100,7 +107,7 @@ body.me .me-bar{display:block}
     <h1>Monte seu <em>orçamento</em></h1>
     <p class="only-brand">Escolha quantos vídeos a sua campanha precisa e o que mais quer incluir. O valor aparece na hora, e você me manda o resumo pelo WhatsApp.</p>
     <p class="only-me">Monte o orçamento que a marca pediu e copie a mensagem pronta para enviar.</p>
-    <p class="only-brand top-d">Prefere receber o orçamento direto por WhatsApp ou e-mail? <a href="#direto" onclick="document.querySelector('.direct').scrollIntoView({behavior:'smooth',block:'center'});return false">Fale comigo</a></p>
+    <div class="only-brand top-d"><p>Prefere receber o orçamento direto por WhatsApp ou e-mail?</p><div class="d-bs"><a class="d-b" href="https://wa.me/5521920015458?text=Oi%20La%C3%ADs%2C%20vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento.%20Sou%20da%20marca%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c.3 1.8 2.2 3.9 4.6 4.6l1.2-1.1 1.7.8c-.3 1.2-1.3 1.9-2.4 1.7-3-.6-5.6-3.2-6.1-6.2-.2-1.1.5-2.1 1.7-2.3l.8 1.7z"/></svg>WhatsApp</a><a class="d-b" href="mailto:laiscassia.ugc@gmail.com?subject=Or%C3%A7amento%20UGC&amp;body=Oi%20La%C3%ADs%2C%20vi%20o%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0AMarca%20%0AProduto%20%0AQuantidade%20de%20v%C3%ADdeos%20%0A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>E-mail</a></div></div>
     <p class="me-bar">Modo Laís · orçamento para enviar à marca</p>
   </div>
 
