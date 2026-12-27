@@ -570,3 +570,5 @@ footer .promise{line-height:1.3}
   .ct-ph img{object-position:50% 25%;-webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 98%);mask-image:linear-gradient(to bottom,#000 35%,transparent 98%)}
   .ct-l{flex-direction:column;align-items:flex-start}
 }
+.p-two.arch,.s-grid .p-two.arch{aspect-ratio:auto!important;height:auto;padding:10px 10px 30px}
+.p-two.arch img{height:auto;aspect-ratio:368/460;object-fit:cover;border-radius:50% 50% 0 0/40% 40% 0 0}
