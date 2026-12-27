@@ -45,7 +45,8 @@
 .fields label{display:grid;gap:6px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--carmim)}
 .fields input,.fields select,.fields textarea{font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 14px;text-transform:none;letter-spacing:0}
 .fields textarea{min-height:70px;resize:vertical}
-.sum{position:sticky;top:92px;background:var(--carmim);color:#F1E6DC;border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:0 30px 60px -30px rgba(62,20,32,.8)}
+.side{position:sticky;top:92px}
+.sum{background:var(--carmim);color:#F1E6DC;border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:0 30px 60px -30px rgba(62,20,32,.8)}
 .sum h2{color:#F5EFE6;font-size:30px;margin:0 0 14px}
 .sum ul{list-style:none;margin:0;padding:0}
 .sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(241,230,220,.18);font-size:14.5px;line-height:1.35}
@@ -74,6 +75,17 @@ body.me .me-bar{display:block}
   .bar small{display:block;font-size:11.5px;color:#E6D6C8}
   .bar a{border-radius:999px;padding:12px 16px;background:#F5EFE6;color:var(--carmim);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 }
+.direct{margin-top:18px;padding:24px 24px 26px;border-radius:22px;background:var(--card);border:1px solid #C9A45C;box-shadow:0 0 0 4px rgba(201,164,92,.12)}
+.direct .d-k{margin:0 0 6px;font:600 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8A6A3B}
+.direct h3{font-size:28px;line-height:1.05;margin:0 0 10px}
+.direct h3 .sc{font-size:1.3em;color:var(--carmim)}
+.direct p{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+.d-b{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:15px 18px;border-radius:999px;border:1.5px solid var(--carmim);color:var(--carmim);text-decoration:none;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.d-b svg{width:20px;height:20px}
+.d-b:hover{background:var(--carmim);color:#F5EFE6}
+.top-d{margin:14px 0 0;font-size:15px;color:var(--ink)}
+.top-d a{color:var(--carmim);font-weight:600;text-underline-offset:3px}
+@media(max-width:900px){.side{position:static}}
 </style>
 </head>
 <body>
@@ -87,6 +99,7 @@ body.me .me-bar{display:block}
     <h1>Monte seu <em>orçamento</em></h1>
     <p class="only-brand">Escolha quantos vídeos a sua campanha precisa e o que mais quer incluir. O valor aparece na hora, e você me manda o resumo pelo WhatsApp.</p>
     <p class="only-me">Monte o orçamento que a marca pediu e copie a mensagem pronta para enviar.</p>
+    <p class="only-brand top-d">Já sabe o que precisa ou prefere falar comigo? <a href="#direto" onclick="document.querySelector('.direct').scrollIntoView({behavior:'smooth',block:'center'});return false">Converse direto no WhatsApp</a></p>
     <p class="me-bar">Modo Laís · orçamento para enviar à marca</p>
   </div>
 
@@ -136,6 +149,7 @@ body.me .me-bar{display:block}
       </section>
     </div>
 
+    <div class="side">
     <aside class="sum" aria-live="polite">
       <h2>Seu orçamento</h2>
       <ul id="lines"></ul>
@@ -146,8 +160,14 @@ body.me .me-bar{display:block}
       <a class="cta only-brand" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <button class="cta only-me" id="cp" type="button">Copiar mensagem para a marca</button>
       <p class="ok" id="ok"></p>
-      <p class="snote only-brand">Precisa de outro formato, prazo ou mais tempo de uso? Me conta no WhatsApp que eu monto a proposta com você.</p>
     </aside>
+    <div class="direct only-brand">
+      <p class="d-k">Prefere conversar direto?</p>
+      <h3>Me conta o que a sua campanha <span class="sc">precisa</span></h3>
+      <p>Outro formato, outro prazo, mais tempo de uso ou ainda não sabe quantos vídeos. Não precisa preencher nada aqui, é só me chamar que eu monto a proposta com você.</p>
+      <a class="d-b" href="https://wa.me/5521920015458?text=Oi%20La%C3%ADs%2C%20vi%20o%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20campanha.%20Sou%20da%20marca%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c.3 1.8 2.2 3.9 4.6 4.6l1.2-1.1 1.7.8c-.3 1.2-1.3 1.9-2.4 1.7-3-.6-5.6-3.2-6.1-6.2-.2-1.1.5-2.1 1.7-2.3l.8 1.7z"/></svg>Conversar no WhatsApp</a>
+    </div>
+    </div>
   </div>
 </main>
 <div class="bar only-brand" id="bar"><div><small id="barS">1 vídeo</small><b id="barT">R$ 320</b></div><a id="barW" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
