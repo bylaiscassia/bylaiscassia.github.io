@@ -587,3 +587,5 @@ footer .promise{line-height:1.3}
 @media(min-width:861px){.h-col{align-self:start;margin-top:10px}}
 @media(min-width:861px){.hero h1.hn{font-size:clamp(70px,8.4vw,118px)}}
 .p-two.cut img{aspect-ratio:856/1036}
+
+.vbox.on{cursor:default}.vbox.on video{object-fit:contain;background:#000;transform:none}

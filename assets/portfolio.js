@@ -12,21 +12,29 @@
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('in'); });
 
-  // loops sem som que tocam só quando aparecem
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var loops = document.querySelectorAll('video.lp');
-  if (!reduce && 'IntersectionObserver' in window) {
-    var lo = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) {
-          if (!v.src) v.src = v.dataset.src;
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-        } else v.pause();
-      });
-    }, { threshold: .25 });
-    loops.forEach(function (v) { lo.observe(v); });
+  // loops sem som que tocam quando aparecem (inclusive com "reduzir movimento" e modo de pouca energia)
+  var loops = [].slice.call(document.querySelectorAll('video.lp'));
+  function prep(v) {
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.playsInline = true;
+    if (!v.getAttribute('src') && v.dataset.src) { v.src = v.dataset.src; v.load(); }
   }
+  function tryPlay(v) {
+    prep(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { v.dataset.wait = '1'; });
+  }
+  function visible(v) { var r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; }
+  if ('IntersectionObserver' in window) {
+    var lo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? tryPlay(e.target) : e.target.pause(); });
+    }, { threshold: .2 });
+    loops.forEach(function (v) { lo.observe(v); });
+  } else loops.forEach(tryPlay);
+  // se o navegador bloquear o play automático, toca no primeiro toque ou rolagem
+  function wake() { loops.forEach(function (v) { if (v.paused && visible(v)) tryPlay(v); }); }
+  ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { addEventListener(ev, wake, { passive: true }); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
+  loops.forEach(function (v) { v.addEventListener('click', function () { tryPlay(v); }); });
 
   // vídeos com som, um de cada vez
   function pauseAll(except) {
@@ -34,13 +42,15 @@
   }
   document.querySelectorAll('button.vbox').forEach(function (b) {
     b.addEventListener('click', function () {
-      if (b.querySelector('video')) return;
       var id = b.dataset.v;
+      var box = document.createElement('div');
+      box.className = b.className + ' on'; box.dataset.v = id;
       var v = document.createElement('video');
-      v.src = '/videos/' + id + '.mp4'; v.poster = '/posters/' + id + '.jpg';
-      v.controls = true; v.playsInline = true; v.setAttribute('playsinline', '');
+      v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+      v.poster = '/posters/' + id + '.jpg'; v.src = '/videos/' + id + '.mp4';
       v.addEventListener('play', function () { pauseAll(v); });
-      b.innerHTML = ''; b.appendChild(v); b.style.cursor = 'default';
+      box.appendChild(v);
+      b.parentNode.replaceChild(box, b);
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     });
   });
