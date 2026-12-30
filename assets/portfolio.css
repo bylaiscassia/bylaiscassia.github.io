@@ -589,3 +589,16 @@ footer .promise{line-height:1.3}
 .p-two.cut img{aspect-ratio:856/1036}
 
 .vbox.on{cursor:default}.vbox.on video{object-fit:contain;background:#000;transform:none}
+
+/* perguntas frequentes */
+.fqs{max-width:900px;border-top:1px solid rgba(62,20,32,.14)}
+.fq{border-bottom:1px solid rgba(62,20,32,.14)}
+.fq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 2px}
+.fq summary::-webkit-details-marker{display:none}
+.fq h3{margin:0;font:500 clamp(19px,2.1vw,24px)/1.25 var(--serif);color:var(--wine)}
+.fq-i{flex:0 0 28px;height:28px;border-radius:50%;border:1px solid rgba(62,20,32,.25);position:relative}
+.fq-i::before,.fq-i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--carmim);transform:translate(-50%,-50%);transition:transform .25s ease}
+.fq-i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.fq[open] .fq-i::after{transform:translate(-50%,-50%) rotate(0)}
+.fq p{margin:0 0 24px;max-width:70ch;color:var(--muted);font-size:16.5px}
+.fq p a{color:var(--carmim)}
