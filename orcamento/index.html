@@ -94,7 +94,19 @@ body.me .me-bar{display:block}
 .top-d p{margin:0 0 10px}
 .top-d .d-bs{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .top-d .d-b{padding:12px 18px}
+.lead{margin:18px 0 4px;padding-top:16px;border-top:1px solid rgba(241,230,220,.22);display:grid;gap:10px}
+.lead-t{margin:0;font:500 22px/1.15 var(--serif);color:#F5EFE6}
+.lead label{display:grid;gap:5px;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#E9D7C6}
+.lead input{font:400 16px/1.35 var(--sans);color:var(--ink);background:#FBF8F3;border:1px solid transparent;border-radius:12px;padding:12px 13px;text-transform:none;letter-spacing:0}
+.lead input:focus{outline:2px solid #E9C98B;outline-offset:1px}
+.lead input.bad{border-color:#E9C98B;box-shadow:0 0 0 2px #E9C98B}
+.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lead-n{margin:0;font-size:12.5px;line-height:1.45;color:#E2CFBF}.lead-n a{color:#F5EFE6}
+.lead-e{margin:0;font:600 13.5px/1.4 var(--sans);color:#F3D9A4}.lead-e:empty{display:none}
+.cta2{display:block;text-align:center;margin-top:10px;color:#F5EFE6;font:600 13.5px var(--sans);text-decoration:underline;text-underline-offset:3px}
+body.me .lead,body.me .cta2{display:none!important}
 </style>
+<script src="/assets/medir.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav sc-on"><div class="nav-in">
@@ -165,7 +177,17 @@ body.me .me-bar{display:block}
       <p class="pvid" id="pvid"></p>
       <p class="eco" id="eco"></p>
       <p class="inc" id="inc"></p>
+      <div class="lead only-brand" id="lead">
+        <p class="lead-t">Para onde eu respondo?</p>
+        <label>Seu nome<input id="lN" autocomplete="name" placeholder="Como você se chama"></label>
+        <label>E-mail<input id="lE" type="email" autocomplete="email" inputmode="email" placeholder="voce@marca.com.br"></label>
+        <label>WhatsApp<input id="lW" type="tel" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999"></label>
+        <input id="lS" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="site">
+        <p class="lead-n">Preencha o nome e o e-mail ou o WhatsApp. Uso esses dados só para responder sobre este orçamento. <a href="/privacidade/#site">Privacidade</a></p>
+        <p class="lead-e" id="lErr" role="alert"></p>
+      </div>
       <a class="cta only-brand" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="cta2 only-brand" id="em" href="#">Prefiro enviar por e-mail</a>
       <button class="cta only-me" id="cp" type="button">Copiar mensagem para a marca</button>
       <p class="ok" id="ok"></p>
     </aside>
@@ -305,6 +327,39 @@ body.me .me-bar{display:block}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})} else {fallback(t);done()}
   };
   function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+  var LEAD='https://script.google.com/macros/s/AKfycbwHE1q6Th1nvtonRHXVHMKLOLfN8VDfuZEvVM4C8-4iYlz5IJxAJrj_OBHeam8JiRXX/exec';
+  var enviado='';
+  function erro(t,el){$('lErr').textContent=t; if(el){el.classList.add('bad');el.focus({preventScroll:true});$('lead').scrollIntoView({behavior:'smooth',block:'center'})}}
+  function leadOk(){
+    var n=$('lN'),e=$('lE'),w=$('lW');[n,e,w].forEach(function(x){x.classList.remove('bad')});$('lErr').textContent='';
+    if(!n.value.trim()) return erro('Me conta o seu nome para eu saber com quem falo.',n),false;
+    if(!e.value.trim()&&!w.value.trim()) return erro('Deixe um e-mail ou um WhatsApp para eu te responder.',e),false;
+    if(e.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())) return erro('Confere o e-mail, parece que falta alguma coisa.',e),false;
+    if(w.value.trim()&&w.value.replace(/\D/g,'').length<10) return erro('Confere o WhatsApp com DDD.',w),false;
+    return true;
+  }
+  function registrar(canal){
+    var r=calc(), src=''; try{src=sessionStorage.getItem('bl_src')||''}catch(x){}
+    var extra=r.L.slice(1).map(function(l){return l[0]+(l[1]==='incluso'?' (bônus)':' '+l[1])});
+    var P=$('fP').value.trim(), N=$('fN').value.trim();
+    if(P) extra.push('Produto '+P); extra.push($('fO').value); if(N) extra.push('Obs '+N);
+    var d={nome:$('lN').value.trim(),marca:$('fM').value.trim(),email:$('lE').value.trim(),whatsapp:$('lW').value.trim(),
+      modalidade:S.m==='rec'?'Recorrência mensal':'Contrato único',videos:vid(S.n)+(S.m==='rec'?' por mês':''),
+      adicionais:extra.join(' · '),total:r.tot,canal:canal,origem:src,pagina:location.pathname,site:$('lS').value};
+    var k=JSON.stringify(d); if(k===enviado) return; enviado=k;
+    try{ if(!(navigator.sendBeacon&&navigator.sendBeacon(LEAD,new Blob([k],{type:'text/plain;charset=utf-8'})))) fetch(LEAD,{method:'POST',mode:'no-cors',body:k}); }catch(x){}
+    if(window.medir) medir('orcamento_enviado',{botao:'Orçamento enviado · '+canal,value:r.tot,currency:'BRL'});
+  }
+  function guard(canal){return function(ev){ if(me) return; if(!leadOk()){ev.preventDefault();return} registrar(canal) }}
+  $('wa').addEventListener('click',guard('WhatsApp'));
+  $('barW').addEventListener('click',guard('WhatsApp'));
+  $('em').addEventListener('click',function(ev){
+    if(!leadOk()){ev.preventDefault();return}
+    var r=calc(); this.href='mailto:laiscassia.ugc@gmail.com?subject='+encodeURIComponent('Orçamento UGC'+($('fM').value.trim()?' · '+$('fM').value.trim():''))+'&body='+encodeURIComponent(msgBrand(r));
+    registrar('E-mail');
+  });
+  ['lN','lE','lW'].forEach(function(i){$(i).addEventListener('input',function(){this.classList.remove('bad');$('lErr').textContent=''})});
+  var iniciou=false; document.querySelector('.oc-grid').addEventListener('click',function(){ if(!iniciou&&window.medir){iniciou=true;medir('orcamento_iniciado',{botao:'Orçamento iniciado'})} },true);
   draw();
 })();
 </script>
